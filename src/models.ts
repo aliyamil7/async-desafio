@@ -9,8 +9,15 @@ class ContactsCollection {
   data: Contact[] = [];
   load() {
     // usar la version Async (readFile)
-    const json = jsonfile.readFileSync(__dirname + "/contacts.json");
-    this.data = json;
+    const jsonfile = require("jsonfile");
+    const file = "./contacts.json";
+    return jsonfile
+      .readFile(file)
+      .then((obj) => {
+        this.data = obj;
+        console.dir(obj);
+      })
+      .catch((error) => console.error(error));
   }
   getAll() {
     return this.data;
@@ -19,8 +26,17 @@ class ContactsCollection {
     this.data.push(contact);
   }
   save() {
-    // usar la version Async (writeFIle)
-    jsonfile.writeFileSync(__dirname + "/contacts.json", this.data);
+    const jsonfile = require("jsonfile");
+
+    const file = "./contacts.json";
+    const data = this.data;
+
+    return jsonfile
+      .writeFile(file, data)
+      .then((res) => {
+        console.log("Write complete");
+      })
+      .catch((error) => console.error(error));
   }
   getOneById(id) {
     const encontrado = this.data.find((contacto) => {
